@@ -3,6 +3,7 @@
 namespace App\Command;
 
 use App\Application\TaskAgent;
+use App\Domain\QueryTasks;
 use NeuronAI\Chat\Messages\UserMessage;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -18,7 +19,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 final class AskSecretaryCommand extends Command
 {
     public function __construct(
-        private readonly TaskAgent $taskAgent
+        private readonly TaskAgent $taskAgent,
+        private readonly QueryTasks $queryTasks,
     ) {
         parent::__construct();
     }
@@ -34,7 +36,13 @@ final class AskSecretaryCommand extends Command
         $question = (string) $input->getArgument('question');
 
         $response = $this->taskAgent->chat(new UserMessage($question));
-        
+        //$tasks = $this->queryTasks->getTasks();
+
+        /** @var Notion\Pages\Page $task */
+        // foreach ($tasks as $task) {
+        //     var_dump($task->toArray());
+        // }
+
         $io->writeln($response->getContent());
 
         return Command::SUCCESS;
