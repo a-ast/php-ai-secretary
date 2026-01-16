@@ -12,6 +12,8 @@
         "doctrine/doctrine-bundle": "^3.2",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.6",
+        "guzzlehttp/guzzle": "^7.10",
+        "mariosimao/notion-sdk-php": "^1.15",
         "nelmio/cors-bundle": "^2.6",
         "neuron-core/neuron-ai": "^2.11",
         "phpdocumentor/reflection-docblock": "^6.0",
