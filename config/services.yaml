@@ -7,6 +7,8 @@ services:
         bind:
             $googleApiKey: '%env(GOOGLE_API_KEY)%'
             $googleModel: '%env(GOOGLE_MODEL)%'
+            $notionToken: '%env(NOTION_TOKEN)%'
+            $notionDatabaseId: '%env(NOTION_DATABASE_ID)%'
 
     App\:
         resource: '../src/'
